@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Apartment 22 · Camera review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211a15;color:#fff;font:14px system-ui}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+figure{position:relative;margin:0}figcaption{position:absolute;bottom:0;left:0;background:#19110bc9;padding:4px 10px}
+img{width:100%;height:calc(25vh - 4px);display:block;object-fit:contain}
+canvas{position:fixed;left:-9999px;top:0;width:846px;height:480px}
+</style></head><body>
+<canvas></canvas><main></main>
+<script src="plan.js"></script><script src="mesh.js"></script><script src="architecture.js"></script><script src="objects.js"></script><script src="rooms.js"></script><script src="navigation.js"></script><script src="shaders.js"></script><script src="renderer.js"></script>
+<script>
+(async()=>{
+ const c=document.querySelector('canvas');
+ const images=await Promise.all(['assets/finishes.jpg','assets/outlook.jpg'].map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+ assemble();
+ const draw=createRenderer(c,...images);
+ for(const [i,[name,x,z,yaw,pitch]] of [...views,['Dusk',...views[0].slice(1)]].entries()){
+  const f=document.createElement('figure'),photo=document.createElement('img'),title=document.createElement('figcaption');
+  draw({x,y:1.54,z,yaw,pitch,fov:64,evening:i===11?1:0},false,true);
+  photo.src=c.toDataURL('image/jpeg',.95);title.textContent=name;f.append(photo,title);document.querySelector('main').append(f);
+ }
+})().catch(err=>document.body.append(String(err)));
+</script></body></html>

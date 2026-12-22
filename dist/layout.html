@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apartment 22 · Layout review</title>
+<link rel="stylesheet" href="layout.css">
+</head>
+<body>
+<header>
+  <div class="identity">
+    <svg class="logo" viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2 38 12v18L20 40 2 30V12Z" fill="#234b49"/><path d="M2 12 20 22 38 12 20 2Z" fill="#56837d"/><path fill="none" stroke="white" stroke-width="1.6" d="m2 12 18 10 18-10M20 22v18M10 17l18-10M10 17v17M29 17v9l-9 5"/></svg>
+    <div><h1>Apartment 22</h1><div class="meta">≈ 97 m² interior <span>·</span> 11 m² balcony <span>·</span> <b id="ceiling"></b></div></div>
+  </div>
+  <nav aria-label="Camera view">
+    <button id="orbit" aria-pressed="true" data-icon="cube">3D Orbit</button>
+    <button id="top" aria-pressed="false" data-icon="plan">Top view</button>
+  </nav>
+  <button id="notes" data-icon="notes" aria-label="Plan notes" aria-haspopup="dialog"><span>Plan notes</span></button>
+</header>
+<main>
+  <canvas id="scene" tabindex="0" aria-label="Interactive 3D model. Drag to orbit, shift and drag to pan, scroll to zoom. Use arrow keys to rotate, plus or minus to zoom, and 0 to reset."></canvas>
+  <div id="entry">Entry<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14L8 11z" fill="currentColor"/></svg></div>
+  <div id="labels"></div>
+  <div class="tools panel" aria-label="Display options">
+    <button id="labelsBtn" data-icon="tag" aria-pressed="true" title="Show or hide room labels">Labels</button>
+    <button id="dimensions" data-icon="measure" aria-pressed="true" title="Show or hide room dimensions">Dimensions</button>
+    <button id="cut" data-icon="cut" aria-pressed="true" title="Toggle cutaway and full-height walls">Cutaway</button>
+  </div>
+  <div class="zoom panel">
+    <button id="plus" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+    <button id="minus" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+    <button id="fit" data-icon="fit" title="Reset view" aria-label="Reset view"></button>
+  </div>
+  <div class="scale"><span id="distance">2 m</span><i></i></div>
+  <div class="help"><span data-icon="drag" id="dragHelp">Drag to orbit</span><b class="orbitOnly"></b><span class="orbitOnly">Shift + drag to pan</span><b></b><span data-icon="mouse">Scroll to zoom</span></div>
+  <div id="approx">Approx. dimensions in metres</div>
+  <aside hidden id="detail"><button id="clear" data-icon="close" aria-label="Clear selection"></button><strong></strong><p></p></aside>
+</main>
+<dialog aria-labelledby="notesTitle">
+  <div class="heading"><h2 id="notesTitle">Plan notes</h2><button id="close" data-icon="close" aria-label="Close notes"></button></div>
+  <section>
+    <h3>Apartment 22</h3>
+    <p>The sheet lists four rooms, approximately 97 m² inside and 11 m² of balcony. The open living area counts as one room. The protected room is one of the three bedrooms.</p>
+    <h3>Spaces &amp; dimensions</h3>
+    <p>Approximate clear spans in metres, across then down in landscape top view. Select a row to locate a space.</p>
+    <p class="shared"><strong>Kitchen, dining area and living room</strong><br>Combined footprint ≈ <span id="sharedSize"></span>. The plan gives no separate dimensions for these three areas.</p>
+    <div id="schedule"></div>
+    <h3>Reading the model</h3>
+    <p>Landscape mode shows the sheet rotated clockwise. Portrait mode follows the original sheet. Dimensions keep the same order in both modes. Dark edges show cut walls, blue lines show glazing and arcs indicate door swings. Beige marks the balcony and light blue marks bathrooms. The colours distinguish spaces only.</p>
+    <p>Cutaway slices walls at 1.08 m. Glazing is simplified to remain visible. Turn Cutaway off in 3D to see the confirmed 2.80 m ceiling height. Top view cuts through all openings.</p>
+    <h3>Items to confirm</h3>
+    <ul>
+      <li>Dimensions are transcribed or scaled from the supplied image at about 1.5 cm per pixel. Small digits, wall thicknesses, window positions, door widths and swings need checking against a dimensioned drawing.</li>
+      <li>The balcony’s clear rectangle is about 9 m². Please confirm the boundary used for the listed 11 m². The interior figure is also from the sheet, not a computed net area.</li>
+      <li>Assumed heights are 2.10 m for doors, 0.90 m for bedroom sills, 1.23 m for the bathroom sill and 1.05 m for the balcony guard. Window heads are about 2.13 m and balcony glazing reaches 2.25 m.</li>
+      <li>The balcony edge, glazing divisions and protected-room opening are schematic. The screened laundry recess (מסתור כביסה) beside the main bathroom is for hanging wet clothes. Its screen and drying lines are schematic.</li>
+      <li>The floor is shown level throughout. No ceiling drops, structure above the cut, equipment, furniture or finishes have been inferred.</li>
+    </ul>
+  </section>
+</dialog>
+<script src="plan.js"></script><script src="scene.js"></script><script src="layout.js"></script>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#281f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apartment 22">
+<title>Apartment 22 · The walkthrough</title>
+<link rel="stylesheet" href="tour.css">
+</head><body>
+<canvas id="world" tabindex="0" aria-label="Apartment walkthrough. Drag to look, use WASD to move or choose a room."></canvas>
+<header>
+<button class="glass identity" id="choose" aria-haspopup="dialog">
+<svg viewBox="0 0 36 36" class="logo"><path d="M3 29V10l14-6 16 6v19l-16 4zM17 4v29M3 10l14 5 16-5M10 13v18m14-18v18"/></svg>
+<span><small>Apartment 22</small><strong id="place">Entrance</strong></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="glass bar">
+<button id="day" title="Switch to dusk" aria-label="Switch to dusk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button id="help" aria-label="Controls and notes" title="Controls and notes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.3-1 1-1 2M12 17h.01"/></svg></button>
+<button id="expand" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+</div></header>
+<button class="glass mini" id="mapButton" title="Choose a room" aria-label="Open navigable floor plan"><canvas id="map"></canvas><span>Explore rooms <svg viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM3 12h6m4 0h8m-8 0V4m-3 12v4"/></svg></span></button>
+<div id="hint" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><i></i><span>Drag to look</span><i></i><span>Click floor to move</span></div>
+<div id="stick" aria-label="Drag to walk"><b></b></div>
+<div id="touchTip">Drag to look · Tap the floor to walk</div>
+<div id="spot"></div><div id="fade"></div>
+<dialog id="rooms">
+<div class="head"><div><small>Apartment 22</small><h2>Explore rooms</h2></div><button class="close" aria-label="Close">×</button></div>
+<canvas id="plan"></canvas><div id="destinations"></div>
+<button id="seeLayout">3D plan &amp; dimensions</button>
+</dialog>
+<dialog id="layoutDialog" aria-label="Layout and dimensions">
+<button class="close">Back to walkthrough</button>
+<iframe id="layoutFrame" title="Orbit the apartment or inspect dimensions" data-file="layout.html"></iframe>
+</dialog>
+<dialog id="instructions">
+<div class="head"><div><small>Apartment 22</small><h2>Walking through</h2></div><button class="close" aria-label="Close">×</button></div>
+<p class="phoneHelp">Slide the left thumbstick to walk. Drag anywhere else to look around, or tap the floor to move. Pinch with two fingers to zoom. Turn your phone sideways for a wider view.</p>
+<p class="phoneHelp">Tap the room name or map to jump to another room and see the plan. The sun and moon switch the lighting.</p>
+<p class="desktopHelp">Drag to look around. Walk with <b>W A S D</b> or the arrow keys. Use <b>Q</b> and <b>E</b> to turn. On touchscreens, move with the thumbstick.</p>
+<p class="desktopHelp">Click the floor to walk in a straight line. Walls and furniture stop movement. Open <b>Explore rooms</b> or press <b>M</b> for shortcuts. Press <b>Home</b> to return to the entrance.</p>
+<p class="desktopHelp">Use the sun or moon to switch between daylight and dusk. Scroll to adjust your field of view. Press <b>H</b> to hide or restore the controls.</p>
+<hr><small>Design C · Contemporary Italian</small>
+<p>Smoked walnut, ivory stone, bronze and cognac leather. The ceiling is 2.80 m high. The drawing gives approximately 97 m² inside and lists an 11 m² balcony. Its visible clear span is about 4.35 × 2.08 m.</p>
+<p>Furniture, finishes, lighting, window heights and the skyline are illustrative. The screened laundry drying recess (מסתור כביסה) is visible through the main bathroom window. This model is for design review.</p>
+</dialog>
+<div id="loading"><small>Apartment 22</small><h1>Contemporary Italian</h1><span id="status">Preparing the walkthrough…</span><button id="retry" hidden>Try again</button></div>
+<script src="plan.js"></script><script src="mesh.js"></script><script src="architecture.js"></script><script src="objects.js"></script><script src="rooms.js"></script><script src="navigation.js"></script><script src="shaders.js"></script><script src="renderer.js"></script><script src="tour.js"></script>
+</body></html>
